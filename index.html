@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الشرف والانضباط اليومي المستمر - الابتدائية الخامسة والثلاثون بعد المائة 135</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Print & Export Stage -->
+    <div id="print-stage-overlay" class="modal-backdrop hidden" style="z-index: 90;">
+        <div class="modal-dialog">
+            <div class="modal-head print-toolbar">
+                <div>
+                    <h3 id="print-stage-title" class="modal-title">معاينة الطباعة والتصدير</h3>
+                    <div id="print-stage-hint" class="brand-sub">جاهز للطباعة أو الحفظ بصيغة PDF أو تحميل ملف HTML مستقل</div>
+                </div>
+                <div class="nav-actions">
+                    <button type="button" id="btn-print-now" class="btn btn-green">🖨️ طباعة الآن</button>
+                    <button type="button" id="btn-open-new-tab" class="btn btn-navy">🗗 نافذة مستقلة</button>
+                    <button type="button" id="btn-stage-extra" class="btn btn-gold">💾 تحميل ملف HTML</button>
+                    <button type="button" id="btn-close-print-stage" class="btn btn-soft">✕ إغلاق</button>
+                </div>
+            </div>
+            <div id="print-stage-body"></div>
+        </div>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand-box">
+                <div class="brand-logo">🌟</div>
+                <div>
+                    <div class="brand-title-row">
+                        <span id="nav-school" class="brand-school">الابتدائية الخامسة والثلاثون بعد المائة 135</span>
+                        <span id="nav-year" class="badge-pill">1448-1449هـ</span>
+                        <span id="storage-status-badge" class="badge-pill badge-status">💾 محفوظ محلياً (IndexedDB + Local)</span>
+                    </div>
+                    <div class="brand-sub">
+                        الصف: <span id="nav-grade">الرابع الابتدائي (1)</span> •
+                        الإدارية: <span id="nav-admin" style="color: var(--green);">أ. نورة القحطاني</span> •
+                        مديرة المدرسة: <span id="nav-principal" style="color: var(--navy);">أ. نورة المطيري</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <button type="button" id="btn-toggle-sound" class="btn btn-soft">🔊 الصوت مفعل</button>
+                <button type="button" id="btn-open-daily-report" class="btn btn-teal">📋 التقرير اليومي</button>
+                <button type="button" id="btn-open-init-report" class="btn btn-navy">📄 تقرير المبادرة</button>
+                <button type="button" id="btn-open-admin" class="btn btn-green">⚙️ لوحة الإدارية (الرصد والغياب)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero & Countdown -->
+        <section class="card">
+            <div class="official-banner">
+                <div>المملكة العربية السعودية • وزارة التعليم — الإدارة العامة للتعليم بمنطقة الرياض</div>
+                <div>برنامج مستمر لمدة 30 يوماً (2026-12-01 إلى 2026-12-30) • حفظ تلقائي حقيقي</div>
+            </div>
+
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-title-wrap">
+                        <svg width="64" height="54" viewBox="0 0 120 90" aria-label="شعار وزارة التعليم">
+                            <circle cx="20" cy="20" r="5" fill="#00897b"/>
+                            <circle cx="34" cy="22" r="5" fill="#00897b"/>
+                            <circle cx="48" cy="26" r="5" fill="#00897b"/>
+                            <circle cx="72" cy="26" r="5" fill="#006c35"/>
+                            <circle cx="86" cy="22" r="5" fill="#006c35"/>
+                            <circle cx="100" cy="20" r="5" fill="#006c35"/>
+                            <circle cx="22" cy="36" r="5" fill="#00897b"/>
+                            <circle cx="36" cy="38" r="5" fill="#00897b"/>
+                            <circle cx="50" cy="42" r="5" fill="#00897b"/>
+                            <circle cx="70" cy="42" r="5" fill="#006c35"/>
+                            <circle cx="84" cy="38" r="5" fill="#006c35"/>
+                            <circle cx="98" cy="36" r="5" fill="#006c35"/>
+                            <rect x="14" y="54" width="92" height="8" rx="4" fill="#006c35"/>
+                            <text x="60" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f4c5c">وزارة التعليم</text>
+                        </svg>
+                        <div>
+                            <span class="badge-pill badge-gold">🏆 لوحة الشرف والانضباط اليومي المستمر</span>
+                            <h1 id="hero-title" class="hero-title">نجمات الانضباط والتميز اليومي</h1>
+                            <div class="hero-meta">
+                                <span id="hero-grade">الرابع الابتدائي (1)</span> •
+                                مديرة المدرسة: <strong id="hero-principal">أ. نورة المطيري</strong> •
+                                الإدارية: <strong id="hero-admin" style="color:var(--green);">أ. نورة القحطاني</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-desc">
+                        متابعة يومية مستمرة لمدة 30 يوماً تبدأ من <strong>2026-12-01</strong> وحتى <strong>2026-12-30</strong>؛ يتم خلالها رصد وحفظ <strong>الطالبات المنضبطات/الحاضرات</strong> و<strong>الطالبات الغائبات</strong> تلقائياً لكل يوم، وإصدار شهادات شكر وتقدير فورية وتقارير يومية وشهرية قابلة للطباعة وحفظ PDF وJSON.
+                    </div>
+                </div>
+
+                <div class="countdown-box">
+                    <div style="font-size:12px;font-weight:900;color:#92400e;">⏳ العدّاد التنازلي لختام دورة الـ 30 يوماً</div>
+                    <div style="font-size:11px;font-weight:700;color:#475569;margin-top:2px;">موعد التكريم والاحتفاء: 2026-12-30</div>
+                    <div class="countdown-grid">
+                        <div class="cd-cell"><div id="cd-days" class="cd-num">00</div><div class="cd-lbl">يوم</div></div>
+                        <div class="cd-cell"><div id="cd-hours" class="cd-num">00</div><div class="cd-lbl">ساعة</div></div>
+                        <div class="cd-cell"><div id="cd-minutes" class="cd-num">00</div><div class="cd-lbl">دقيقة</div></div>
+                        <div class="cd-cell"><div id="cd-seconds" class="cd-num">00</div><div class="cd-lbl">ثانية</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 30-Day Timeline & Saved Absences -->
+        <section class="card card-body">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">📅 البرنامج اليومي المستمر (30 يوماً: 2026-12-01 إلى 2026-12-30)</h2>
+                    <p id="active-day-heading" class="section-sub">اليوم 1 • (2026-12-01)</p>
+                </div>
+                <div class="nav-actions">
+                    <button type="button" id="btn-prev-day" class="btn btn-soft">◀ اليوم السابق</button>
+                    <button type="button" id="btn-next-day" class="btn btn-soft">اليوم التالي ▶</button>
+                    <button type="button" id="btn-quick-record" class="btn btn-green">✏️ رصد اليوم وحفظ الغياب</button>
+                </div>
+            </div>
+
+            <div id="days-strip" class="days-strip"></div>
+
+            <div class="stats-grid">
+                <div class="stat-card stat-green">
+                    <div><div class="stat-label">المنضبطات / الحاضرات اليوم</div><div id="stat-present" class="stat-val" style="color:var(--green);">0 من 26</div></div>
+                    <span style="font-size:24px;">🌟</span>
+                </div>
+                <div class="stat-card stat-rose">
+                    <div><div class="stat-label" style="color:#9f1239;">الطالبات الغائبات اليوم</div><div id="stat-absent" class="stat-val" style="color:var(--rose);">0 طالبة</div></div>
+                    <span style="font-size:24px;">📌</span>
+                </div>
+                <div class="stat-card stat-amber">
+                    <div><div class="stat-label">الأيام الموثقة بالشهر</div><div id="stat-logged" class="stat-val" style="color:#92400e;">0 / 30 يوم</div></div>
+                    <span style="font-size:24px;">🗓️</span>
+                </div>
+                <div class="stat-card stat-sky">
+                    <div><div class="stat-label">نسبة الانضباط اليومي</div><div id="stat-rate" class="stat-val" style="color:var(--navy);">0%</div></div>
+                    <span style="font-size:24px;">📈</span>
+                </div>
+            </div>
+
+            <div class="absent-panel">
+                <div class="absent-head">
+                    <span>📋 الطالبات الغائبات المحفوظات لليوم (<span id="absent-chips-count">0</span>):</span>
+                    <button type="button" id="btn-edit-absent-link" class="btn btn-rose" style="padding:4px 10px;font-size:11px;">تعديل الغائبات ✎</button>
+                </div>
+                <div id="absent-chips-box" class="chip-list"></div>
+            </div>
+
+            <div class="note-box">
+                🏅 <span style="color:#92400e;">وسام وملاحظة اليوم: </span>
+                <span id="daily-note-display">انطلاقة مباركة للبرنامج اليومي المستمر.</span>
+            </div>
+        </section>
+
+        <!-- Podium -->
+        <section class="card card-body">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">👑 منصة تتويج المتصدرات لليوم</h2>
+                    <p class="section-sub" style="color:var(--ink-muted);">اضغطي على «اكشفي المتصدرات» لإظهار المراكز الثلاثة الأولى لليوم وطباعة شهاداتهن الفورية.</p>
+                </div>
+                <div class="nav-actions">
+                    <button type="button" id="btn-reveal-podium" class="btn btn-gold">✨ اكشفي المتصدرات</button>
+                    <button type="button" id="btn-hide-podium" class="btn btn-soft">إخفاء / إعادة</button>
+                </div>
+            </div>
+            <div id="podium-grid" class="podium-grid"></div>
+        </section>
+
+        <!-- Disciplined Students -->
+        <section class="card card-body">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">🎖️ قائمة منضبطات اليوم (<span id="honor-count-badge">0</span> طالبة)</h2>
+                    <p class="section-sub" style="color:var(--ink-muted);">اضغطي على اسم أي طالبة لإصدار شهادة شكر وتقدير فورية باسمها.</p>
+                </div>
+                <button type="button" id="btn-honor-daily-report" class="btn btn-soft">📋 طباعة التقرير اليومي</button>
+            </div>
+            <div id="honor-list-grid" class="honor-grid"></div>
+        </section>
+
+        <!-- Principal Message & Poll -->
+        <section class="two-col">
+            <div class="card card-body" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <div>
+                    <div class="section-head" style="margin-bottom:10px;">
+                        <div>
+                            <h2 class="section-title">💌 كلمة مديرة المدرسة</h2>
+                            <p id="msg-principal-name" class="section-sub">أ. نورة المطيري</p>
+                        </div>
+                        <span class="badge-pill">رسالة تحفيزية</span>
+                    </div>
+                    <div id="msg-principal-body" class="quote-box"></div>
+                </div>
+
+                <div>
+                    <div class="field-label">تفاعل الزوار وأولياء الأمور:</div>
+                    <div class="reactions-grid">
+                        <button type="button" class="reaction-btn" data-react="like">👍 <span id="cnt-like">0</span></button>
+                        <button type="button" class="reaction-btn" data-react="clap">👏 <span id="cnt-clap">0</span></button>
+                        <button type="button" class="reaction-btn" data-react="heart">❤️ <span id="cnt-heart">0</span></button>
+                        <button type="button" class="reaction-btn" data-react="star">⭐ <span id="cnt-star">0</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-body" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                <div>
+                    <div class="section-head" style="margin-bottom:10px;"><h2 class="section-title">📊 استطلاع رأي تفاعلي</h2></div>
+                    <div id="poll-question" class="quote-box" style="background:#f8fafc;border-right-color:var(--navy);margin-bottom:10px;"></div>
+                    <div id="poll-options"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--ink-muted);">
+                    <span>إجمالي الأصوات: <strong id="poll-total" style="color:var(--navy);">0</strong></span>
+                    <span id="poll-status" style="color:var(--green);">اختاري خياراً للتصويت</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wheel & Monthly Summary -->
+        <section class="two-col">
+            <div class="card card-body wheel-wrap">
+                <div style="text-align:center;">
+                    <h2 class="section-title" style="justify-content:center;">🎡 عجلة النجوم</h2>
+                    <p class="section-sub" style="color:var(--ink-muted);">أديري العجلة للحصول على رسالة أو تحدٍ إيجابي</p>
+                </div>
+                <div class="wheel-pointer">🔻</div>
+                <canvas id="star-wheel-canvas" width="240" height="240" class="wheel-canvas"></canvas>
+                <div id="wheel-result" class="wheel-result">اضغطي على زر «أديري العجلة» للبدء!</div>
+                <button type="button" id="btn-spin-wheel" class="btn btn-green" style="width:100%;padding:10px;">🎯 أديري العجلة</button>
+            </div>
+
+            <div class="card card-body">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">🏅 سجل المواظبة والغياب الشهري (30 يوماً)</h2>
+                        <p class="section-sub" style="color:var(--ink-muted);">عدد أيام الحضور/الانضباط (ح) وعدد أيام الغياب (غ) لكل طالبة من الـ 26 طالبة</p>
+                    </div>
+                    <span class="badge-pill">26 طالبة</span>
+                </div>
+                <div id="monthly-summary-list" class="monthly-list"></div>
+            </div>
+        </section>
+
+        <footer class="card card-body" style="text-align:center;font-size:12px;color:var(--ink-muted);">
+            <div style="font-weight:900;color:var(--navy);"><span id="ftr-school">الابتدائية الخامسة والثلاثون بعد المائة 135</span> — الإدارة العامة للتعليم بمنطقة الرياض</div>
+            <div style="margin-top:4px;font-weight:700;">
+                العام الدراسي: <strong id="ftr-year">1448-1449هـ</strong> •
+                مديرة المدرسة: <strong id="ftr-principal">أ. نورة المطيري</strong> •
+                الإدارية: <strong id="ftr-admin" style="color:var(--green);">أ. نورة القحطاني</strong>
+            </div>
+        </footer>
+    </main>
+
+    <!-- MODAL 1: ADMIN -->
+    <div id="admin-modal" class="modal-backdrop hidden">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <div>
+                    <h3 class="modal-title">⚙️ لوحة الإدارية: رصد الانضباط وحفظ الغائبات تلقائياً</h3>
+                    <div id="admin-day-subtitle" class="section-sub"></div>
+                </div>
+                <button type="button" id="btn-close-admin" class="btn btn-soft">✕ إغلاق</button>
+            </div>
+
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:14px;margin-bottom:14px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                    <div>
+                        <div style="font-size:13px;font-weight:900;color:var(--navy);">1. تحديد الطالبات المنضبطات/الحاضرات (يُحفظ الغياب تلقائياً فور التغيير):</div>
+                        <div style="font-size:12px;font-weight:800;margin-top:2px;">
+                            المنضبطات: <strong id="admin-cnt-present" style="color:var(--green);">0</strong> / 26 •
+                            الغائبات: <strong id="admin-cnt-absent" style="color:var(--rose);">26</strong>
+                        </div>
+                    </div>
+                    <div class="nav-actions">
+                        <button type="button" id="btn-select-all" class="btn btn-green" style="padding:6px 10px;font-size:11px;">تحديد الكل</button>
+                        <button type="button" id="btn-clear-all" class="btn btn-rose" style="padding:6px 10px;font-size:11px;">إلغاء تحديد الكل</button>
+                        <button type="button" id="btn-reset-day" class="btn btn-soft" style="padding:6px 10px;font-size:11px;">تصفير اليوم</button>
+                    </div>
+                </div>
+
+                <div id="admin-checkbox-list" class="checkbox-grid"></div>
+
+                <div class="absent-panel" style="margin-top:10px;">
+                    <div class="absent-head" style="margin-bottom:6px;">
+                        <span>قائمة الطالبات الغائبات المحفوظة تلقائياً لهذا اليوم (<span id="admin-absent-preview-cnt">0</span>):</span>
+                    </div>
+                    <div id="admin-absent-preview-chips" class="chip-list"></div>
+                </div>
+
+                <div style="margin-top:12px;border-top:1px solid #bbf7d0;padding-top:10px;">
+                    <label for="admin-bulk-paste" class="field-label">لصق أسماء المنضبطات (اسم في كل سطر أو مفصول بفاصلة):</label>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        <textarea id="admin-bulk-paste" rows="2" class="field-textarea" style="flex:1;min-width:220px;" placeholder="مثال: آلاء محمد أحمد الأحمري&#10;أرجوان ناصر علي سليمان"></textarea>
+                        <button type="button" id="btn-apply-paste" class="btn btn-navy">مطابقة وتحديد الأسماء</button>
+                    </div>
+                </div>
+
+                <div style="margin-top:10px;">
+                    <label for="admin-day-note" class="field-label">وسام أو ملاحظة اليوم:</label>
+                    <input id="admin-day-note" type="text" class="field-input">
+                </div>
+            </div>
+
+            <!-- Real Data Backup (JSON Export / Import) -->
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:14px;margin-bottom:14px;">
+                <div style="font-size:13px;font-weight:900;color:#92400e;margin-bottom:8px;">💾 نسخة احتياطية حقيقية (تصدير واستيراد ملف JSON):</div>
+                <div style="font-size:12px;color:#475569;margin-bottom:10px;">
+                    يمكنكِ تنزيل ملف نسخة احتياطية كامل بكل الأيام والغائبات والملاحظات والاحتفاظ به على جهازك أو رفعه على Google Drive، واستعادته في أي وقت على أي جهاز.
+                </div>
+                <div class="nav-actions">
+                    <button type="button" id="btn-export-json" class="btn btn-gold">📥 تصدير نسخة احتياطية (JSON)</button>
+                    <label for="import-json-input" class="btn btn-navy" style="margin:0;">📤 استعادة من ملف JSON</label>
+                    <input id="import-json-input" type="file" accept=".json,application/json" class="hidden">
+                </div>
+            </div>
+
+            <!-- School Info -->
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-bottom:14px;">
+                <div style="font-size:13px;font-weight:900;color:var(--navy);margin-bottom:10px;">2. بيانات المدرسة والاعتماد:</div>
+                <div class="form-grid-3">
+                    <div><label class="field-label">اسم المدرسة</label><input id="cfg-school" type="text" class="field-input"></div>
+                    <div><label class="field-label">العام الدراسي</label><input id="cfg-year" type="text" class="field-input"></div>
+                    <div><label class="field-label">الصف / الفصل</label><input id="cfg-grade" type="text" class="field-input"></div>
+                    <div><label class="field-label">مديرة المدرسة</label><input id="cfg-principal" type="text" class="field-input"></div>
+                    <div><label class="field-label">الإدارية</label><input id="cfg-admin" type="text" class="field-input"></div>
+                    <div><label class="field-label">موعد التكريم القادم</label><input id="cfg-ceremony" type="datetime-local" class="field-input"></div>
+                </div>
+                <div style="margin-top:10px;">
+                    <label class="field-label">كلمة مديرة المدرسة</label>
+                    <textarea id="cfg-message" rows="2" class="field-textarea"></textarea>
+                </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                <button type="button" id="btn-factory-reset" class="btn btn-rose">🔄 استعادة الافتراضي</button>
+                <div class="nav-actions">
+                    <button type="button" id="btn-cancel-admin" class="btn btn-soft">إغلاق</button>
+                    <button type="button" id="btn-save-day" class="btn btn-green">💾 حفظ وتأكيد اليوم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CERTIFICATE -->
+    <div id="certificate-modal" class="modal-backdrop hidden">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h3 class="modal-title">📜 شهادة شكر وتقدير</h3>
+                <div class="nav-actions">
+                    <button type="button" id="btn-print-cert" class="btn btn-green">🖨️ طباعة / PDF</button>
+                    <button type="button" id="btn-png-cert" class="btn btn-gold">🖼️ حفظ صورة PNG</button>
+                    <button type="button" id="btn-close-cert" class="btn btn-soft">✕ إغلاق</button>
+                </div>
+            </div>
+
+            <div id="certificate-paper-source" class="certificate-paper">
+                <div class="doc-header-flex">
+                    <div style="text-align:right;">
+                        <div style="font-weight:900;color:var(--green);">المملكة العربية السعودية</div>
+                        <div style="font-weight:800;color:#1e293b;">وزارة التعليم — الإدارة العامة للتعليم بمنطقة الرياض</div>
+                        <div id="cert-school" style="font-weight:900;color:var(--navy);">الابتدائية الخامسة والثلاثون بعد المائة 135</div>
+                    </div>
+                    <div class="doc-meta-box">
+                        <div>العام الدراسي: <span id="cert-year" style="color:var(--green);">1448-1449هـ</span></div>
+                        <div>الصف: <span id="cert-grade" style="color:var(--navy);">الرابع الابتدائي (1)</span></div>
+                    </div>
+                </div>
+
+                <div class="cert-main-title">شهادة شكر وتقدير</div>
+                <div id="cert-rank" class="badge-pill badge-gold" style="font-size:12px;margin-top:6px;">نجمة الانضباط والمواظبة اليومية</div>
+                <div style="margin-top:14px;font-size:14px;font-weight:800;color:#475569;">تتقدم إدارة المدرسة بخالص التهنئة والتقدير للطالبة المنضبطة:</div>
+                <div id="cert-student" class="cert-student-box">اسم الطالبة</div>
+
+                <div class="cert-body-text">
+                    وذلك نظير انضباطها المدرسي ومواظبتها اليومية في يوم
+                    <strong id="cert-date" style="color:var(--green);">2026-12-01</strong>
+                    للعام الدراسي <strong id="cert-year-2">1448-1449هـ</strong>، متمنين لها دوام التفوق والتميز.
+                </div>
+
+                <div class="doc-signatures">
+                    <div><div class="sig-role">الإدارية</div><div id="cert-admin" class="sig-name-navy">أ. نورة القحطاني</div></div>
+                    <div><div class="sig-role">مديرة المدرسة</div><div id="cert-principal" class="sig-name-green">أ. نورة المطيري</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: DAILY REPORT -->
+    <div id="daily-report-modal" class="modal-backdrop hidden">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h3 class="modal-title">📋 التقرير اليومي للانضباط والغياب</h3>
+                <div class="nav-actions">
+                    <button type="button" id="btn-print-daily" class="btn btn-green">🖨️ طباعة التقرير اليومي</button>
+                    <button type="button" id="btn-html-daily" class="btn btn-teal">💾 تحميل ملف HTML</button>
+                    <button type="button" id="btn-close-daily" class="btn btn-soft">✕ إغلاق</button>
+                </div>
+            </div>
+
+            <div id="daily-report-source" class="report-paper">
+                <div class="report-header">
+                    <div>
+                        <div style="font-weight:900;color:var(--green);font-size:15px;">المملكة العربية السعودية — وزارة التعليم</div>
+                        <div style="font-weight:800;color:#334155;">الإدارة العامة للتعليم بمنطقة الرياض — <span id="dr-school">الابتدائية الخامسة والثلاثون بعد المائة 135</span></div>
+                        <div style="font-weight:900;color:var(--navy);margin-top:4px;">التقرير اليومي لرصد الطالبات المنضبطات والغائبات</div>
+                    </div>
+                    <div class="report-meta-box">
+                        <div>العام الدراسي: <span id="dr-year" style="color:var(--green);">1448-1449هـ</span></div>
+                        <div>الصف: <span id="dr-grade" style="color:var(--navy);">الرابع الابتدائي (1)</span></div>
+                        <div>اليوم والتاريخ: <span id="dr-date">2026-12-01</span></div>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom:12px;">
+                    <div class="stat-card stat-green"><div><div class="stat-label">المنضبطات</div><div id="dr-present-cnt" class="stat-val" style="color:var(--green);">0</div></div></div>
+                    <div class="stat-card stat-rose"><div><div class="stat-label" style="color:#9f1239;">الغائبات</div><div id="dr-absent-cnt" class="stat-val" style="color:var(--rose);">0</div></div></div>
+                    <div class="stat-card stat-amber"><div><div class="stat-label">إجمالي الطالبات</div><div id="dr-total-cnt" class="stat-val" style="color:#92400e;">26</div></div></div>
+                    <div class="stat-card stat-sky"><div><div class="stat-label">نسبة الانضباط</div><div id="dr-rate-val" class="stat-val" style="color:var(--navy);">0%</div></div></div>
+                </div>
+
+                <div class="note-box" style="margin-bottom:12px;">🏅 <strong style="color:#92400e;">وسام وملاحظة اليوم: </strong><span id="dr-note">-</span></div>
+
+                <div style="margin-bottom:12px;">
+                    <div style="font-weight:900;color:var(--navy);margin-bottom:6px;">أسماء الطالبات المنضبطات لليوم:</div>
+                    <div id="dr-present-list" class="report-list-present"></div>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <div style="font-weight:900;color:#881337;margin-bottom:6px;">أسماء الطالبات الغائبات لليوم:</div>
+                    <div id="dr-absent-list" class="report-list-absent"></div>
+                </div>
+
+                <div class="report-sigs">
+                    <div><div class="sig-role">الإدارية</div><div id="dr-admin" class="sig-name-navy">أ. نورة القحطاني</div></div>
+                    <div><div class="sig-role">مديرة المدرسة</div><div id="dr-principal" class="sig-name-green">أ. نورة المطيري</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: INITIATIVE REPORT -->
+    <div id="init-report-modal" class="modal-backdrop hidden">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h3 class="modal-title">📄 تقرير تنفيذ المبادرة (30 يوماً)</h3>
+                <div class="nav-actions">
+                    <button type="button" id="btn-print-init" class="btn btn-green">🖨️ طباعة التقرير</button>
+                    <button type="button" id="btn-html-init" class="btn btn-navy">💾 تحميل ملف HTML</button>
+                    <button type="button" id="btn-close-init" class="btn btn-soft">✕ إغلاق</button>
+                </div>
+            </div>
+
+            <div id="init-report-source" class="report-paper">
+                <div class="report-header">
+                    <div>
+                        <div style="font-weight:900;color:var(--green);font-size:15px;">المملكة العربية السعودية — وزارة التعليم</div>
+                        <div style="font-weight:800;color:#334155;">الإدارة العامة للتعليم بمنطقة الرياض — <span id="ir-school">الابتدائية الخامسة والثلاثون بعد المائة 135</span></div>
+                        <div style="font-weight:900;color:var(--navy);margin-top:4px;">تقرير تنفيذ مبادرة لوحة الشرف والانضباط اليومي المستمر</div>
+                    </div>
+                    <div class="report-meta-box">
+                        <div>العام الدراسي: <span id="ir-year" style="color:var(--green);">1448-1449هـ</span></div>
+                        <div>الصف: <span id="ir-grade" style="color:var(--navy);">الرابع الابتدائي (1)</span></div>
+                        <div>الفترة: <span>2026-12-01 إلى 2026-12-30</span></div>
+                    </div>
+                </div>
+
+                <div class="quote-box" style="margin-bottom:12px;">
+                    برنامج يومي مستمر لمدة 30 يوماً لتعزيز الانضباط المدرسي والمواظبة، وحفظ سجل المنضبطات والغائبات تلقائياً لكل يوم، وإصدار شهادات الشكر والتقدير الفورية.
+                </div>
+
+                <div class="stats-grid" style="margin-bottom:14px;">
+                    <div class="stat-card stat-sky"><div><div class="stat-label">الأيام الموثقة</div><div id="ir-logged" class="stat-val" style="color:var(--navy);">0 / 30</div></div></div>
+                    <div class="stat-card stat-green"><div><div class="stat-label">مرات الانضباط</div><div id="ir-present-sum" class="stat-val" style="color:var(--green);">0</div></div></div>
+                    <div class="stat-card stat-rose"><div><div class="stat-label" style="color:#9f1239;">مرات الغياب</div><div id="ir-absent-sum" class="stat-val" style="color:var(--rose);">0</div></div></div>
+                    <div class="stat-card stat-amber"><div><div class="stat-label">متوسط الانضباط</div><div id="ir-avg" class="stat-val" style="color:#92400e;">0%</div></div></div>
+                </div>
+
+                <div style="font-weight:900;color:var(--navy);margin-bottom:6px;">سجل المواظبة والغياب التراكمي للطالبات (26 طالبة):</div>
+                <div id="ir-students-summary" class="report-students-grid"></div>
+
+                <div class="report-sigs">
+                    <div><div class="sig-role">الإدارية</div><div id="ir-admin" class="sig-name-navy">أ. نورة القحطاني</div></div>
+                    <div><div class="sig-role">مديرة المدرسة</div><div id="ir-principal" class="sig-name-green">أ. نورة المطيري</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
